@@ -1,0 +1,72 @@
+
+
+
+
+import cv2
+from ultralytics import YOLO
+
+# Load model
+model = YOLO("/Users/yusufabdinasirwarfa/Desktop/project/best.pt")
+
+# Open webcam
+cap = cv2.VideoCapture(0)
+
+threshold = 0.7
+
+while True:
+    ret, frame = cap.read()
+    if not ret:
+        print("⚠ Camera not found!")
+        break
+
+    # Run prediction
+    results = model.predict(frame, imgsz=640, verbose=False)
+
+    # Draw boxes
+    annotated = results[0].plot()
+
+    # Check detections
+    boxes = results[0].boxes
+
+    defect_detected = False
+
+    if boxes is not None:
+        for box in boxes:
+            conf = float(box.conf)
+            cls = int(box.cls)
+            label = model.names[cls]
+
+            if conf > threshold:
+                if label in ["spaghetti", "layer_shift", "stringing"]:
+                    defect_detected = True
+
+    # Display message
+    if defect_detected:
+        cv2.putText(
+            annotated,
+            "⚠ Defect Detected!",
+            (50, 50),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            1,
+            (0, 0, 255),
+            2,
+        )
+    else:
+        cv2.putText(
+            annotated,
+            "✅ Print looks good",
+            (50, 50),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            1,
+            (0, 255, 0),
+            2,
+        )
+
+    # Show frame
+    cv2.imshow("3D Print Defect Detection", annotated)
+
+    if cv2.waitKey(1) & 0xFF == ord("q"):
+        break
+
+cap.release()
+cv2.destroyAllWindows()
