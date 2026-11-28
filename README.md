@@ -22,17 +22,7 @@ Real-time detection of common 3D-printing defects from a live camera feed, using
 | `stringing` | Thin filament strands between separate parts of the print |
 | `layer_shift` | Layers are misaligned along the X or Y axis |
 
-## Data and results (prototype)
 
-<!-- Fill in with your real numbers. Delete any line you cannot support. -->
-
-| Item | Value |
-|---|---|
-| Dataset size | [N] images, labelled by [how: e.g. self-labelled in Roboflow / LabelImg] |
-| Train / val split | [e.g. 80 / 20] |
-| Model | YOLOv8[n/s/m], [image size] |
-| mAP@0.5 on validation | [X] |
-| Inference speed | [X] FPS on [hardware] |
 
 ## Practical lessons from live camera feeds
 
